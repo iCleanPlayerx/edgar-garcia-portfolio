@@ -1,0 +1,283 @@
+"use strict";
+const pages = {
+  home() {
+    return `<div class="wrap">
+      <div class="home-hero">
+      <div class="hero-copy">${eyebrow("Game research portfolio")}<h1>Edgar Garcia<span class="title-stop">.</span>
+      </h1>
+      <p class="profession">Game Researcher <b>|</b> Quality Assurance <b>|</b> Psychological Science</p>
+      <p class="intro">I'm interested in how video games work behind the scenes. My experience includes researching original game content, documenting NPC behavior, investigating questlines, identifying gameplay issues, and testing fixes. I'm looking to begin my professional career in game quality assurance, research, or technology.</p>
+      <div class="actions">${btn("View My Work", "#work", true, "stack")}${btn("View Resume", "#resume", false, "file")}</div>
+      <div class="hero-contact">
+      <a href="#contact">${icon("mail")}Contact Me</a>
+      <span>
+      </span>
+      <a href="${contact.linkedin}">${icon("link")}LinkedIn</a>
+      </div>
+      </div>
+      <div id="hero-exhibit">${byteExhibit()}</div>
+      </div>
+      <section class="work-block">
+      <div class="ruled-heading">
+      <h2>Selected work</h2>
+      <span>
+      </span>
+      <a href="#qa">Browse QA reports</a>
+      </div>${workCards()}</section>
+      <div class="home-bottom">
+      <div>${eyebrow("Background")}<h2>Psychology &amp; player behavior</h2>
+      <p>I study how people interpret information. In a game, that can be as specific as asking what a player sees after turning in a quest.</p>
+      </div>${btn("About Me", "#about")}</div>
+      </div>`;
+  },
+  work() {
+    return page(
+      "work",
+      `${pageHead("Project archive", "Selected work", "My work on Free Realms spans two projects. The first focused on researching original content with OSFR. The second focuses on testing a local PS3 restoration in RPCS3.")}${workCards()}<h2 class="section-title">Explore the evidence</h2>${workLinks(["npc", "quests", "qa", "media"])}`,
+    );
+  },
+  about() {
+    return page(
+      "about",
+      `${pageHead("Background", "About me", "I’m Edgar Garcia. I’m interested in game preservation, player behavior, and the details that make a game feel consistent.")}<div class="editorial-grid">
+      <section class="reading">
+      <h2>From psychology to game research</h2>
+      <p>Studying psychology has made me pay attention to the difference between an observation and an explanation. If a quest reward seems to be missing, I want to know what the player saw, where they looked, and what happened after they reopened the inventory.</p>
+      <p>That habit carries over to research. I organize observations in spreadsheets, compare records, and return to the game when two accounts disagree. Learning to work with survey data also taught me to check what a field actually measures before drawing a conclusion from it.</p>
+      <p>I’m looking for an entry-level role where I can keep doing that kind of hands-on work in game QA, research, or technology.</p>
+      </section>
+      <aside class="aside-panel">
+      <p class="kicker">EDUCATION</p>
+      <h3>California State University San Marcos</h3>
+      <p>Bachelor’s degree in Psychological Science</p>
+      <small>Expected December 2026</small>
+      <hr>
+      <h3>MiraCosta College</h3>
+      <p>Associate degree in Psychology</p>
+      <small>Attended August 2018–2024</small>
+      </aside>
+      </div>${workLinks(["skills", "resume", "contact"])}`,
+    );
+  },
+  osfr() {
+    return page(
+      "osfr",
+      `${pageHead("Volunteer research", "Open Source Free Realms", "I researched original Free Realms content and tested how NPCs behaved in the volunteer project. My work brought together spreadsheet records, in-game observations, and questions for developers.")}<dl class="facts-strip">${fact("Organization", "Open Source Free Realms (OSFR)")}${fact("Role", "Volunteer Game Researcher and QA Tester")}${fact("Dates", "December 2024–April 2025")}</dl>
+      <div class="editorial-grid">
+      <section class="reading">
+      <h2>Following a character through the world</h2>
+      <p>A character’s display name was only one part of the record. I researched NPC and model IDs, checked spawn locations and schedules, and looked at how characters behaved when approached. Keeping a precise location alongside the town helped distinguish similar observations.</p>
+      <p>I checked dialogue and interactions against the quest state, recorded gameplay, and organized my findings in spreadsheets. When behavior appeared inconsistent, I documented what I saw and shared the finding with developers.</p>
+      <h2>Seasonal event research</h2>
+      <p>For the Valentine’s Day material, I compared character identifiers and model names with the displayed NPC name and event dialogue. Keeping those fields separate made it possible to ask two different questions. Was this the intended character model? Was the character saying the expected line?</p>
+      <p class="annotation">The underlying event notes and NPC workbook are collaborative research. This account describes my role and the fields I worked with.</p>
+      </section>
+      <aside class="aside-panel">
+      <p class="kicker">RESEARCH COLLECTION</p>
+      <h3>NPC database</h3>
+      <p>Explore how names, models, locations, and observations fit together in a searchable record.</p>
+      <a class="text-link" href="#npc">Open database demonstration</a>
+      <hr>
+      <h3>Quest research</h3>
+      <p>Follow the evidence from the first conversation to the final reward.</p>
+      <a class="text-link" href="#quests">Explore quest progression</a>
+      </aside>
+      </div>${workLinks(["media", "qa", "work"])}`,
+    );
+  },
+  npc() {
+    const hasApproved = approvedResearch.npcs.length > 0;
+    const collections = hasApproved
+      ? selectField("npc-collection", "Collection", [
+          ["approved", "Approved research excerpts"],
+          ["sample", "Illustrative sample"],
+        ])
+      : "";
+    const locations = [...new Set(npcRows().map((r) => r[3]))].sort();
+    return page(
+      "npc",
+      `${pageHead("Research collection", "NPC database", "A field-by-field demonstration of how I organize character research. Select a name to inspect its model, spawn behavior, dialogue, and research note.")}<div class="note-band" id="npc-context">${npcContext()}</div>${collections}<section class="database" aria-label="NPC record explorer">
+      <div class="controls">${searchField("npc-query", "Search records", "Name, ID, dialogue, or note")}${selectField("npc-location", "Location", [["", "All locations"], ...locations.map((l) => [l, l])])}${selectField(
+        "npc-sort",
+        "Sort records",
+        [
+          ["name", "Name · A to Z"],
+          ["reverse", "Name · Z to A"],
+          ["id", "NPC ID · ascending"],
+        ],
+      )}</div>
+      <div id="npc-results">
+      </div>
+      </section>
+      <h2 class="section-title">NPC portraits</h2>
+      <p class="body-width">${approvedResearch.media.some((m) => m.npcInfo) ? "Approved portraits are available in the gallery with their character notes and credits." : "The original portrait collection is awaiting image-by-image approval. The gallery currently shows the research interface."}</p>${workLinks(["media", "quests", "osfr"])}`,
+    );
+  },
+  quests() {
+    return page(
+      "quests",
+      `${pageHead("Research collection", "Quest research", "I compare a quest’s instructions with what the NPC, journal, and tracker show at each step. The same objective can read differently in all three places.")}<section class="flow-panel">
+      <div class="panel-heading">
+      <p class="kicker">PROGRESSION DIAGRAM</p>
+      <h2>Follow a quest state</h2>
+      </div>
+      <div class="tabs" role="group" aria-label="Progression diagram">
+      <button data-flow="method" aria-pressed="true">Research method</button>
+      <button data-flow="demo" aria-pressed="false">PS3 test quest</button>
+      </div>${approvedQuestSelect()}<div id="quest-flow">
+      </div>
+      </section>
+      <div class="editorial-grid">
+      <section class="reading">
+      <h2>What goes in a quest record</h2>
+      <p>I start with the name, description, giver, and requirements. I record what the opening dialogue asks the player to do, then compare the objectives and progression steps with the journal and tracker.</p>
+      <p>On a return visit, I check the NPC’s dialogue again. The reward, follow-up quest, and any inconsistency each belong in their own field so someone else can retrace the sequence.</p>
+      </section>
+      <aside class="aside-panel">
+      <p class="kicker">SOURCE CONTEXT</p>
+      <h3>Original OSFR documentation</h3>
+      <p>The collaborative notes distinguish opening, mid-quest, and return dialogue. Individual quest text, rewards, and contributor credits require approval before appearing here.</p>
+      </aside>
+      </div>${workLinks(["osfr", "npc", "qa"])}`,
+    );
+  },
+  qa() {
+    const cats = [...new Set(reports.map((r) => r.category))].sort();
+    return page(
+      "qa",
+      `${pageHead("Test reports", "QA testing", "Seven cases from my independent PS3 testing. Open a report to see the setup, reproduction steps, observations, evidence, and the scope of the retest.")}<div class="qa-legend">${status("Verified")}<span>Tested outcome</span>${status("Workaround")}<span>Partial resolution</span>${status("Open")}<span>Issue remains</span>
+      </div>
+      <section class="report-browser" aria-label="Bug report explorer">
+      <div class="controls">${searchField("qa-query", "Search reports", "Issue, symptom, or evidence")}${selectField("qa-category", "Category", [["", "All categories"], ...cats.map((c) => [c, c])])}${selectField("qa-status", "Status", [["", "All statuses"], ...["Verified", "Workaround", "Open"].map((s) => [s, s])])}</div>
+      <div id="qa-results">
+      </div>
+      </section>${workLinks(["ps3", "quests", "media"])}`,
+    );
+  },
+  ps3() {
+    return page(
+      "ps3",
+      `${pageHead("Independent project", "Free Realms PS3 restoration", "Beginning in November 2026, I tested an independent, local restoration in RPCS3. I reproduced issues, recorded the player-facing behavior, and returned to the same interactions after changes.")}<dl class="facts-strip">${fact("Environment", "Free Realms PS3 · RPCS3")}${fact("My role", "Hands-on gameplay testing and reporting")}${fact("Technical assistance", "Codex-assisted investigation and checks")}</dl>
+      <div class="editorial-grid case-layout">
+      <section class="reading">
+      <p class="kicker">TECHNICAL CASE STUDY</p>
+      <h2>The blank NPC greeting</h2>
+      <p>The interaction was easy to repeat. I approached Test Visitor, pressed Square, chose Inspect, and pressed X. The dialogue window appeared, but the greeting was blank.</p>
+      <h3>Two symptoms, two checks</h3>
+      <p>The original 49-byte ShowDialog configuration reached the dialogue UI. In a 61-byte experiment the client stopped reading the interaction before the window could appear. The new regression obscured the text issue I had started with.</p>
+      <h3>Restoring the baseline</h3>
+      <p>The investigation returned to the working 49-byte configuration. Once the window could open again, correcting the localization reference addressed the missing greeting.</p>
+      <h3>What I verified in game</h3>
+      <p>Codex assisted with implementation and automated checks. All 21 checks passed on the corrected setup. I repeated the Inspect interaction in RPCS3 and confirmed the greeting appeared.</p>
+      </section>
+      <aside>
+      <div id="hero-exhibit">${byteExhibit()}</div>
+      <p class="annotation">The diagram compares payload lengths. The greeting also depended on a correct text reference.</p>
+      </aside>
+      </div>
+      <h2 class="section-title">Other gameplay checks</h2>
+      <div class="text-columns">
+      <div>
+      <h3>Travel &amp; movement</h3>
+      <p>I verified travel to Crossroads, a controller-triggered return, and walking after restoring a saved position.</p>
+      </div>
+      <div>
+      <h3>Jobs &amp; persistence</h3>
+      <p>I checked Adventurer, Ninja, and Miner selection. The Miner outfit appeared, and the active job survived a restart.</p>
+      </div>
+      <div>
+      <h3>Quests &amp; inventory</h3>
+      <p>I tested the local demo quest, its journal state, and whether a saved reward appeared in equipment.</p>
+      </div>
+      </div>${workLinks(["qa", "quests", "media"])}`,
+    );
+  },
+  skills() {
+    const groups = [
+      [
+        "Research",
+        "Game research",
+        "Comparing original content descriptions with recorded behavior.",
+        "NPC research",
+        "Following identities, models, spawn behavior, and dialogue.",
+        "Quest documentation",
+        "Recording objectives, progression, and return conversations.",
+      ],
+      [
+        "Testing",
+        "Manual QA testing",
+        "Checking the result a player can actually see.",
+        "Bug reproduction & regression testing",
+        "Repeating a controlled sequence before and after a change.",
+        "Gameplay recording",
+        "Capturing interaction steps and retest evidence.",
+      ],
+      [
+        "Analysis & documentation",
+        "Microsoft Excel & Google Sheets",
+        "Organizing observations and comparing structured records.",
+        "Microsoft Word",
+        "Writing up procedures and findings.",
+        "SPSS & Qualtrics",
+        "Psychological science coursework in data analysis and survey research.",
+      ],
+      [
+        "Technical tools",
+        "RPCS3",
+        "Hands-on testing of a local PS3 restoration.",
+        "Ghidra-assisted research",
+        "Following technical investigations alongside observed gameplay behavior.",
+        "Codex",
+        "Assistance with implementation, technical investigation, and automated checks.",
+      ],
+    ];
+    return page(
+      "skills",
+      `${pageHead("Methods & tools", "Skills", "The tools I use to take a gameplay observation from a first report to a repeatable check.")}<div class="skill-grid">${groups.map((g) => "<section><h2>" + g[0] + "</h2><dl>" + [1, 3, 5].map((i) => fact(g[i], g[i + 1])).join("") + "</dl></section>").join("")}</div>${workLinks(["qa", "about", "resume"])}`,
+    );
+  },
+  resume() {
+    return page(
+      "resume",
+      `${pageHead("Application materials", "Resume", "My education, volunteer research experience, and independent testing work in two printable documents.")}<div class="document-grid">
+      <article class="doc-card">${icon("file")}<p class="kicker">CAREER SUMMARY · PDF</p>
+      <h2>Edgar Garcia’s resume</h2>
+      <p>Education, experience, research methods, and tools. Prepared from my updated application resume.</p>
+      <div class="actions">${btn("View Resume", "files/resume.pdf", true, "file")}<a class="btn" href="files/resume.pdf" download="Edgar-Garcia-Resume.pdf">${icon("down")}Download Resume PDF</a>
+      </div>
+      </article>
+      <article class="doc-card">${icon("book")}<p class="kicker">SELECTED WORK · PDF</p>
+      <h2>QA portfolio</h2>
+      <p>A companion to this website, with selected testing evidence and the limits of each retest.</p>${btn("View QA Portfolio PDF", "files/qa-portfolio.pdf", false, "book")}</article>
+      </div>${workLinks(["about", "qa", "contact"])}`,
+    );
+  },
+  contact() {
+    return page(
+      "contact",
+      `${pageHead("Get in touch", "Contact", "I’m looking to begin my professional career in game quality assurance, research, or technology. You can reach me directly about a role or a question about my work.")}<div class="contact-list">
+      <div>${icon("mail")}<div>
+      <h2>Email</h2>
+      <a class="text-link" href="mailto:${contact.email}">${contact.email}</a>
+      </div>
+      </div>
+      <div>${icon("link")}<div>
+      <h2>LinkedIn</h2>
+      <a class="text-link" href="${contact.linkedin}">Edgar Garcia on LinkedIn</a>
+      </div>
+      </div>
+      </div>${workLinks(["resume", "work"])}`,
+    );
+  },
+  media() {
+    return page(
+      "media",
+      `${pageHead("Research collection", "Media gallery", "Inspect a still or play a walkthrough of this portfolio. These demonstrations show the research interface and how to read a QA report.")}<div id="media-gallery">
+      </div>
+      <section class="media-note">
+      <h2>Original gameplay &amp; portraits</h2>
+      <p>${approvedResearch.media.length ? "The approved collection includes credits and evidence descriptions for the selected items." : "Gameplay captures, NPC portraits, and before-and-after screenshots are being held for rights and contributor review. The demonstrations above were captured from this website."}</p>
+      </section>${workLinks(["npc", "quests", "qa"])}`,
+    );
+  },
+};
