@@ -1,4 +1,130 @@
 "use strict";
-// Add only approved, redacted excerpts. Each source record carries its own credit.
-// The update guide in README.md documents the fields for each collection.
-const approvedResearch = { npcs: [], quests: [], media: [] };
+// Portfolio excerpts cleared for public use. Keep private source references in the owner review folder.
+const approvedResearch = {
+  npcs: [
+    {
+      key: "calvin-coldcastle",
+      name: "Calvin Coldcastle",
+      nameId: "420397",
+      modelId: "837",
+      town: "Snowhill",
+      placement: null,
+    },
+    {
+      key: "penguin",
+      name: "Penguin",
+      nameId: "2237",
+      modelId: "16",
+      town: "Snowhill",
+      placement: null,
+    },
+    {
+      key: "candi-ivy",
+      name: "Candi Ivy",
+      nameId: "419832",
+      modelId: "45",
+      town: "Snowhill",
+      placement: null,
+    },
+    {
+      key: "spritzy",
+      name: "Spritzy",
+      nameId: "21292",
+      modelId: "766",
+      town: "Seaside",
+      placement: "Warpstone / Seaside Gate",
+      note: "OSFR marked this placement as accurate.",
+      dialogue:
+        "Spritzy recommends the gazebo, asks for the player's impression when they return, and points them to Cole.",
+    },
+    {
+      key: "audrye-jean",
+      name: "Audrye Jean",
+      nameId: "394991",
+      modelId: "1069",
+      town: "Seaside",
+      placement: "Warpstone / Cliff",
+      note: "OSFR marked this placement as accurate.",
+    },
+    {
+      key: "cole",
+      name: "Cole",
+      nameId: "93337",
+      modelId: "761",
+      town: "Seaside",
+      placement: "Information Center",
+      note: "OSFR marked this placement as accurate.",
+      dialogue:
+        "Cole welcomes the player to the Information Center and offers to help them find their next activity.",
+    },
+    {
+      key: "meika-dozen",
+      name: "Meika Dozen",
+      nameId: "45795",
+      modelId: "440",
+      town: "Seaside",
+      placement: "Boardwalk",
+      note: "OSFR marked this placement as accurate.",
+    },
+    {
+      key: "medina",
+      name: "Medina",
+      nameId: "387396",
+      modelId: "545",
+      town: "Seaside",
+      placement: "Ocean Treasures Cafe",
+      note: "OSFR marked this placement as accurate.",
+    },
+    {
+      key: "kaylie-brianne",
+      name: "Kaylie Brianne",
+      nameId: null,
+      modelId: "241",
+      town: "Seaside",
+      placement: "Warpstone / Waterfall Bottom",
+      note: "The research sheet records the NPC as missing at the bottom of the waterfall.",
+    },
+    {
+      key: "spectral-guardian",
+      name: "Spectral Guardian",
+      nameId: null,
+      modelId: null,
+      town: "Seaside",
+      placement: "Warpstone",
+      note: "The sheet flags a missing character and uses the pair of palms beside the warpstone as the placement reference.",
+    },
+  ],
+  quests: [
+    {
+      name: "Welcome to Seaside",
+      credit: "OSFR · collaborative quest documentation",
+      stages: [
+        {
+          title: "Meet Spritzy",
+          label: "Accept the introduction",
+          body: "Spritzy greets the player on arrival in Seaside and recommends a nearby viewpoint.",
+          check: "Quest giver · Spritzy at the Seaside entrance",
+        },
+        {
+          title: "Visit the gazebo",
+          label: "Reach the western gazebo",
+          body: "The first sightseeing objective sends the player west of Spritzy to the gazebo.",
+          check: "Objective type · reach a location",
+        },
+        {
+          title: "Return to Spritzy",
+          label: "Discuss the view",
+          body: "Back at the gate, Spritzy asks what the player thought of the view. The notes record a choice of replies, followed by a referral to Cole.",
+          check: "Next destination · Seaside Information Center",
+        },
+        {
+          title: "Find Cole",
+          label: "Finish at the Information Center",
+          body: "Cole welcomes the player and offers to help them find their next activity. The documented reward is 30 Gold.",
+          check: "The next quest in the documentation is The Oldest Building.",
+        },
+      ],
+    },
+  ],
+  media: [],
+};

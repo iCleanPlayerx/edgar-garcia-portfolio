@@ -7,7 +7,7 @@ const pageSize = 4;
 let route = "";
 let recordPage = 0;
 let activeRecord = "";
-let npcCollection = "sample";
+let questIndex = 0;
 let flowMode = "method";
 let flowStage = 0;
 
@@ -48,9 +48,19 @@ function runRoute(first = false) {
   if (lightbox.open) lightbox.close();
   recordPage = 0;
   activeRecord = "";
-  flowMode = "method";
+  questIndex = 0;
+  flowMode = approvedResearch.quests.length ? "approved" : "method";
   flowStage = 0;
-  npcCollection = approvedResearch.npcs.length ? "approved" : "sample";
+  if (route === "npc" && item) {
+    const sorted = [...approvedResearch.npcs].sort((a, b) =>
+      a.name.localeCompare(b.name),
+    );
+    const index = sorted.findIndex((n) => n.key === item);
+    if (index >= 0) {
+      activeRecord = item;
+      recordPage = Math.floor(index / pageSize);
+    }
+  }
   main.innerHTML = pages[route]();
   if (route === "npc") renderNpcs();
   if (route === "qa") {
@@ -87,109 +97,87 @@ function noResults(label, action) {
     '">Clear filters</button></div>'
   );
 }
-function npcRows() {
-  if (npcCollection === "sample") return exampleNpcs;
-  return approvedResearch.npcs.map((n) =>
-    [
+function renderNpcs() {
+  const term = document
+    .querySelector("#npc-query")
+    .value.trim()
+    .toLocaleLowerCase();
+  const town = document.querySelector("#npc-location").value;
+  const order = document.querySelector("#npc-sort").value;
+  const rows = approvedResearch.npcs.filter((n) => {
+    const fields = [
       n.name,
-      n.id,
-      n.model,
-      n.location,
-      n.spawn,
+      n.nameId,
+      n.modelId,
+      n.town,
+      n.placement,
       n.dialogue,
       n.note,
-      n.credit,
-    ].map((v) => String(v || "Unrecorded")),
-  );
-}
-function npcContext() {
-  return npcCollection === "sample"
-    ? sampleLabel() +
-        "<p>These eight fictional training records demonstrate the interface. Original OSFR spreadsheet entries require contributor approval.</p>"
-    : '<span class="sample-label">Approved excerpts</span><p>Selected records with individual contributor credits. Unrecorded fields remain identified.</p>';
-}
-function renderNpcs() {
-  const term = document.querySelector("#npc-query").value.trim().toLowerCase();
-  const place = document.querySelector("#npc-location").value;
-  const sort = document.querySelector("#npc-sort").value;
-  const collection = npcRows();
-  const rows = collection.filter(
-    (r) =>
-      (!place || r[3] === place) && r.join(" ").toLowerCase().includes(term),
-  );
-  rows.sort((a, b) =>
-    sort === "id"
-      ? a[1].localeCompare(b[1])
-      : sort === "reverse"
-        ? b[0].localeCompare(a[0])
-        : a[0].localeCompare(b[0]),
-  );
-  const pageCount = Math.ceil(rows.length / pageSize);
-  recordPage = Math.min(recordPage, Math.max(0, pageCount - 1));
-  const showing = rows.slice(
+    ];
+    return (
+      (!town || n.town === town) &&
+      fields.join(" ").toLocaleLowerCase().includes(term)
+    );
+  });
+  rows.sort((a, b) => {
+    if (order === "id") {
+      const left = a.nameId == null ? Infinity : Number(a.nameId);
+      const right = b.nameId == null ? Infinity : Number(b.nameId);
+      if (left !== right) return left - right;
+    }
+    return order === "reverse"
+      ? b.name.localeCompare(a.name)
+      : a.name.localeCompare(b.name);
+  });
+  const pages = Math.ceil(rows.length / pageSize);
+  recordPage = Math.min(recordPage, Math.max(0, pages - 1));
+  const windowRows = rows.slice(
     recordPage * pageSize,
     (recordPage + 1) * pageSize,
   );
-  const selected = showing.find((r) => r[1] === activeRecord) || showing[0];
-  activeRecord = selected?.[1] || "";
-  let html =
-    '<div class="results-meta" role="status">' +
-    rows.length +
-    " of " +
-    collection.length +
-    (npcCollection === "sample" ? " sample records" : " approved records") +
-    "</div>";
-  if (selected) {
-    html +=
-      '<div class="table-scroll" role="region" aria-label="Searchable NPC records" tabindex="0"><table><thead><tr><th scope="col">NPC name</th><th scope="col">NPC ID</th><th scope="col">Model ID</th><th scope="col">Location</th></tr></thead><tbody>';
-    html += showing
+  const selected =
+    windowRows.find((n) => n.key === activeRecord) || windowRows[0];
+  activeRecord = selected?.key || "";
+  let html = `<div class="results-meta" role="status">${rows.length} of ${approvedResearch.npcs.length} NPC records</div>`;
+  if (!selected) {
+    document.querySelector("#npc-results").innerHTML =
+      html + noResults("No records match this search and location.", "npc");
+    return;
+  }
+  html += `<div class="table-scroll" role="region" aria-label="Searchable NPC records" tabindex="0">
+    <table><thead><tr><th scope="col">NPC name</th><th scope="col">Name ID</th><th scope="col">Model ID</th><th scope="col">Location</th></tr></thead>
+    <tbody>${windowRows
       .map(
-        (r) =>
-          '<tr class="' +
-          (r === selected ? "selected" : "") +
-          '"><td><button type="button" data-record="' +
-          esc(r[1]) +
-          '" aria-pressed="' +
-          (r === selected) +
-          '">' +
-          esc(r[0]) +
-          "</button></td>" +
-          r
-            .slice(1, 4)
-            .map((v) => "<td>" + esc(v) + "</td>")
-            .join("") +
-          "</tr>",
+        (
+          n,
+        ) => `<tr class="${n === selected ? "selected" : ""}"><td><button type="button" data-record="${esc(n.key)}" aria-pressed="${n === selected}">${esc(n.name)}</button></td>
+    <td>${esc(n.nameId ?? "Unrecorded")}</td><td>${esc(n.modelId ?? "Unrecorded")}</td><td>${esc(n.town)}</td></tr>`,
       )
-      .join("");
-    html +=
-      '</tbody></table></div><div class="pager"><span>Page ' +
-      (recordPage + 1) +
-      " of " +
-      pageCount +
-      '</span><button type="button" data-page="-1" ' +
-      (recordPage === 0 ? "disabled" : "") +
-      '>Previous</button><button type="button" data-page="1" ' +
-      (recordPage === pageCount - 1 ? "disabled" : "") +
-      ">Next</button></div>";
-    const labels = [
-      "NPC ID",
-      "Model ID",
-      "Location",
-      "Spawn behavior",
-      "Dialogue",
-      "Research note",
-      "Credit",
-    ];
-    html +=
-      '<section class="record-info" aria-label="Selected NPC details"><h3>' +
-      esc(selected[0]) +
-      "</h3><dl>" +
-      selected
-        .slice(1)
-        .map((v, i) => fact(labels[i], esc(v)))
-        .join("") +
-      "</dl></section>";
-  } else html += noResults("No records match this search and location.", "npc");
+      .join("")}</tbody></table></div>
+    <div class="pager"><span>Page ${recordPage + 1} of ${pages}</span><button type="button" data-page="-1" ${recordPage === 0 ? "disabled" : ""}>Previous</button><button type="button" data-page="1" ${recordPage === pages - 1 ? "disabled" : ""}>Next</button></div>`;
+  const fields = [
+    ["Name ID", selected.nameId],
+    ["Model ID", selected.modelId],
+    ["Town or village", selected.town],
+    ["Placement", selected.placement],
+    ["Worksheet observation", selected.note],
+  ];
+  const dialogue = selected.dialogue
+    ? fact(
+        "Quest dialogue · paraphrase",
+        esc(selected.dialogue) +
+          ' <a class="text-link" href="#quests">Read the quest record</a>',
+      )
+    : "";
+  const portraitIndex = approvedResearch.media.findIndex(
+    (m) => m.npcKey === selected.key,
+  );
+  const portrait =
+    portraitIndex < 0
+      ? ""
+      : `<button class="quiet-button" type="button" data-media="${interfaceMedia.length + portraitIndex}">Enlarge ${esc(selected.name)} portrait</button>`;
+  html += `<section class="record-info" aria-label="Selected NPC details"><h3>${esc(selected.name)}</h3>
+    <dl>${fields.map(([label, value]) => fact(label, esc(value ?? "Unrecorded"))).join("")}${dialogue}${fact("Research credit", "OSFR contributors")}</dl>${portrait}</section>`;
   document.querySelector("#npc-results").innerHTML = html;
 }
 function renderReports() {
@@ -240,23 +228,25 @@ const demoStages = [
     check: "Follow-up: the tracker still needed cleanup.",
   },
 ];
-function approvedQuestSelect() {
-  if (!approvedResearch.quests.length) return "";
-  return selectField("approved-quest", "Approved quest excerpts", [
-    ["", "Choose an approved quest"],
-    ...approvedResearch.quests.map((q, i) => [String(i), q.name]),
-  ]);
+function originalQuestSelect() {
+  if (approvedResearch.quests.length < 2) return "";
+  return selectField(
+    "approved-quest",
+    "Original quest",
+    approvedResearch.quests.map((q, i) => [String(i), q.name]),
+  );
 }
 function renderFlow() {
   const method = flowMode === "method";
   const approved =
-    flowMode === "approved"
-      ? approvedResearch.quests[
-          Number(document.querySelector("#approved-quest").value)
-        ]
-      : null;
+    flowMode === "approved" ? approvedResearch.quests[questIndex] : null;
   const stages = approved ? approved.stages : method ? questStages : demoStages;
   const stage = stages[flowStage];
+  document.querySelector("#quest-title").textContent = approved
+    ? approved.name
+    : method
+      ? "Research method"
+      : "Meet Merigold · PS3 test quest";
   document
     .querySelectorAll("[data-flow]")
     .forEach((button) =>
@@ -296,14 +286,6 @@ function renderFlow() {
 
 const interfaceMedia = [
   {
-    type: "image",
-    category: "Interface still",
-    src: "assets/record-inspector.webp",
-    title: "Inside an NPC record",
-    description:
-      "The illustrative database shows the selected character’s identifiers, location, spawn behavior, dialogue, and note.",
-  },
-  {
     type: "video",
     category: "Silent walkthrough",
     src: "assets/report-walkthrough.webm",
@@ -341,7 +323,7 @@ function mediaCard(m, i) {
         '"><img loading="lazy" src="' +
         esc(m.src) +
         '" alt="' +
-        title +
+        esc(m.alt || m.title) +
         '"><span class="media-chip">Enlarge still</span></button>';
   return (
     '<article class="media-card">' +
@@ -359,19 +341,23 @@ function mediaCard(m, i) {
     "</div></article>"
   );
 }
+function researchCards(matches) {
+  return (
+    '<div class="media-grid">' +
+    approvedResearch.media
+      .map((item, index) =>
+        matches(item) ? mediaCard(item, index + interfaceMedia.length) : "",
+      )
+      .join("") +
+    "</div>"
+  );
+}
 function renderGallery() {
   const target = document.querySelector("#media-gallery");
   target.innerHTML =
-    '<div class="media-grid">' +
+    '<h2 class="section-title">Portfolio walkthrough</h2><div class="media-grid">' +
     interfaceMedia.map(mediaCard).join("") +
     "</div>";
-  if (approvedResearch.media.length)
-    target.innerHTML +=
-      '<h2 class="section-title">Approved research media</h2><div class="media-grid">' +
-      approvedResearch.media
-        .map((m, i) => mediaCard(m, i + interfaceMedia.length))
-        .join("") +
-      "</div>";
 }
 function showMedia(i) {
   const m = [...interfaceMedia, ...approvedResearch.media][i];
@@ -380,11 +366,12 @@ function showMedia(i) {
     '<img src="' +
     esc(m.src) +
     '" alt="' +
-    esc(m.title) +
+    esc(m.alt || m.title) +
     '"><p>' +
     esc(m.description) +
     "</p>" +
-    (m.npcInfo ? "<p>" + esc(m.npcInfo) + "</p>" : "");
+    (m.npcInfo ? "<p>" + esc(m.npcInfo) + "</p>" : "") +
+    (m.credit ? "<p>Credit · " + esc(m.credit) + "</p>" : "");
   lightbox.showModal();
 }
 document
@@ -410,22 +397,9 @@ main.addEventListener("input", (e) => {
   if (e.target.id === "qa-query") renderReports();
 });
 main.addEventListener("change", (e) => {
-  if (e.target.id === "npc-collection") {
-    npcCollection = e.target.value;
-    recordPage = 0;
-    activeRecord = "";
-    document.querySelector("#npc-query").value = "";
-    const places = [...new Set(npcRows().map((r) => r[3]))].sort();
-    const list = document.querySelector("#npc-location");
-    list.replaceChildren(
-      new Option("All locations", ""),
-      ...places.map((p) => new Option(p, p)),
-    );
-    document.querySelector("#npc-context").innerHTML = npcContext();
-    renderNpcs();
-  }
   if (e.target.id === "approved-quest") {
-    flowMode = e.target.value === "" ? "method" : "approved";
+    questIndex = Number(e.target.value);
+    flowMode = "approved";
     flowStage = 0;
     renderFlow();
   }
@@ -448,11 +422,11 @@ main.addEventListener("click", (e) => {
       .querySelector('[data-bytes="' + selected + '"]')
       .focus({ preventScroll: true });
   }
-  if (b.dataset.record) {
+  if (b.dataset.record !== undefined) {
     activeRecord = b.dataset.record;
     renderNpcs();
     document
-      .querySelector('[data-record="' + activeRecord + '"]')
+      .querySelector('[data-record="' + CSS.escape(activeRecord) + '"]')
       .focus({ preventScroll: true });
   }
   if (b.dataset.page) {
@@ -475,8 +449,6 @@ main.addEventListener("click", (e) => {
     main.querySelector("input").focus();
   }
   if (b.dataset.flow) {
-    const picker = document.querySelector("#approved-quest");
-    if (picker) picker.value = "";
     flowMode = b.dataset.flow;
     flowStage = 0;
     renderFlow();

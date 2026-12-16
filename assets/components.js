@@ -235,7 +235,7 @@ function reportEvidence(id) {
     .filter((entry) => entry.media.reportId === id);
   if (!matches.length) return "";
   return (
-    '<section class="linked-media"><h3>Approved evidence</h3><div class="media-grid">' +
+    '<section class="linked-media"><h3>Gameplay evidence</h3><div class="media-grid">' +
     matches
       .map(({ media, index }) =>
         mediaCard(media, index + interfaceMedia.length),
@@ -302,7 +302,4 @@ function selectField(id, label, options) {
       .join("") +
     "</select></label>"
   );
-}
-function sampleLabel() {
-  return '<span class="sample-label">Illustrative sample</span>';
 }

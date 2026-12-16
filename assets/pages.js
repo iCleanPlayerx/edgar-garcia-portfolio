@@ -76,7 +76,7 @@ const pages = {
       <p class="kicker">RESEARCH COLLECTION</p>
       <h3>NPC database</h3>
       <p>Explore how names, models, locations, and observations fit together in a searchable record.</p>
-      <a class="text-link" href="#npc">Open database demonstration</a>
+      <a class="text-link" href="#npc">Open the NPC database</a>
       <hr>
       <h3>Quest research</h3>
       <p>Follow the evidence from the first conversation to the final reward.</p>
@@ -86,59 +86,49 @@ const pages = {
     );
   },
   npc() {
-    const hasApproved = approvedResearch.npcs.length > 0;
-    const collections = hasApproved
-      ? selectField("npc-collection", "Collection", [
-          ["approved", "Approved research excerpts"],
-          ["sample", "Illustrative sample"],
-        ])
-      : "";
-    const locations = [...new Set(npcRows().map((r) => r[3]))].sort();
+    const locations = [
+      ...new Set(approvedResearch.npcs.map((n) => n.town)),
+    ].sort();
     return page(
       "npc",
-      `${pageHead("Research collection", "NPC database", "A field-by-field demonstration of how I organize character research. Select a name to inspect its model, spawn behavior, dialogue, and research note.")}<div class="note-band" id="npc-context">${npcContext()}</div>${collections}<section class="database" aria-label="NPC record explorer">
-      <div class="controls">${searchField("npc-query", "Search records", "Name, ID, dialogue, or note")}${selectField("npc-location", "Location", [["", "All locations"], ...locations.map((l) => [l, l])])}${selectField(
-        "npc-sort",
-        "Sort records",
-        [
-          ["name", "Name · A to Z"],
-          ["reverse", "Name · Z to A"],
-          ["id", "NPC ID · ascending"],
-        ],
-      )}</div>
-      <div id="npc-results">
-      </div>
-      </section>
-      <h2 class="section-title">NPC portraits</h2>
-      <p class="body-width">${approvedResearch.media.some((m) => m.npcInfo) ? "Approved portraits are available in the gallery with their character notes and credits." : "The original portrait collection is awaiting image-by-image approval. The gallery currently shows the research interface."}</p>${workLinks(["media", "quests", "osfr"])}`,
+      pageHead(
+        "OSFR research collection",
+        "NPC database",
+        "Explore Free Realms character records from Snowhill and Seaside. Select a name to inspect its identifiers, documented placement, and research observations.",
+      ) +
+        `<div class="note-band"><span class="sample-label">OSFR research</span><p>These are excerpts from a collaborative worksheet. My volunteer work included researching NPCs and checking interactions. The individual rows carry a shared OSFR credit.</p></div>
+    <section class="database" aria-label="NPC record explorer"><div class="controls">
+    ${searchField("npc-query", "Search records", "Name, ID, place, or note")}
+    ${selectField("npc-location", "Location", [["", "All locations"], ...locations.map((l) => [l, l])])}
+    ${selectField("npc-sort", "Sort records", [
+      ["name", "Name · A to Z"],
+      ["reverse", "Name · Z to A"],
+      ["id", "Name ID · ascending"],
+    ])}</div>
+    <div id="npc-results"></div></section>
+    <p class="annotation">Name IDs identify display names. The worksheet records town and placement separately. A blank field appears as “Unrecorded.” Dialogue summaries for Spritzy and Cole come from the quest documentation.</p>
+    ${workLinks(["media", "quests", "osfr"])}`,
     );
   },
   quests() {
+    const original = approvedResearch.quests[0];
     return page(
       "quests",
-      `${pageHead("Research collection", "Quest research", "I compare a quest’s instructions with what the NPC, journal, and tracker show at each step. The same objective can read differently in all three places.")}<section class="flow-panel">
-      <div class="panel-heading">
-      <p class="kicker">PROGRESSION DIAGRAM</p>
-      <h2>Follow a quest state</h2>
-      </div>
-      <div class="tabs" role="group" aria-label="Progression diagram">
-      <button data-flow="method" aria-pressed="true">Research method</button>
-      <button data-flow="demo" aria-pressed="false">PS3 test quest</button>
-      </div>${approvedQuestSelect()}<div id="quest-flow">
-      </div>
-      </section>
-      <div class="editorial-grid">
-      <section class="reading">
-      <h2>What goes in a quest record</h2>
-      <p>I start with the name, description, giver, and requirements. I record what the opening dialogue asks the player to do, then compare the objectives and progression steps with the journal and tracker.</p>
-      <p>On a return visit, I check the NPC’s dialogue again. The reward, follow-up quest, and any inconsistency each belong in their own field so someone else can retrace the sequence.</p>
-      </section>
-      <aside class="aside-panel">
-      <p class="kicker">SOURCE CONTEXT</p>
-      <h3>Original OSFR documentation</h3>
-      <p>The collaborative notes distinguish opening, mid-quest, and return dialogue. Individual quest text, rewards, and contributor credits require approval before appearing here.</p>
-      </aside>
-      </div>${workLinks(["osfr", "npc", "qa"])}`,
+      pageHead(
+        "OSFR research collection",
+        "Quest research",
+        "I follow the same quest through its conversations, objectives, and rewards. The Seaside introduction below comes from OSFR’s collaborative documentation of the original game.",
+      ) +
+        `<section class="flow-panel"><div class="panel-heading"><p class="kicker">PROGRESSION DIAGRAM</p><h2 id="quest-title">${esc(original.name)}</h2></div>
+    <div class="tabs" role="group" aria-label="Progression diagram"><button data-flow="approved" aria-pressed="true">Original quest</button><button data-flow="method" aria-pressed="false">Research method</button><button data-flow="demo" aria-pressed="false">PS3 test quest</button></div>
+    ${originalQuestSelect()}<div id="quest-flow"></div></section>
+    <div class="editorial-grid"><section class="reading"><h2>What changes on the return visit?</h2>
+    <p>On the first visit, Spritzy points the player toward the gazebo. When the player returns, the conversation asks for an impression of the view and directs them to Cole. The change in dialogue helps identify where the player is in the quest.</p>
+    <p>The notes record multiple responses at the gazebo follow-up. They document a single route to Cole and a reward of 30 Gold. No separate level or item requirement is listed for this introduction.</p>
+    <p class="annotation">Quest sequence and dialogue paraphrases are credited to OSFR. My volunteer role included investigating questlines and checking NPC interactions. The PS3 test quest belongs to my later independent work.</p></section>
+    <aside class="aside-panel"><p class="kicker">QUEST PARTICIPANTS</p><h3>Spritzy</h3><p>The first conversation and the return conversation both take place at the entrance to Seaside.</p>
+    <a class="text-link" href="#npc/spritzy">Inspect Spritzy’s record</a><hr><h3>Cole</h3><p>The last conversation takes place at the Information Center.</p><a class="text-link" href="#npc/cole">Inspect Cole’s record</a></aside></div>
+    ${workLinks(["osfr", "npc", "qa"])}`,
     );
   },
   qa() {
@@ -189,7 +179,7 @@ const pages = {
       <h3>Quests &amp; inventory</h3>
       <p>I tested the local demo quest, its journal state, and whether a saved reward appeared in equipment.</p>
       </div>
-      </div>${workLinks(["qa", "quests", "media"])}`,
+      </div>${restorationTimeline()}${workLinks(["qa", "quests", "media"])}`,
     );
   },
   skills() {
@@ -272,12 +262,13 @@ const pages = {
   media() {
     return page(
       "media",
-      `${pageHead("Research collection", "Media gallery", "Inspect a still or play a walkthrough of this portfolio. These demonstrations show the research interface and how to read a QA report.")}<div id="media-gallery">
-      </div>
-      <section class="media-note">
-      <h2>Original gameplay &amp; portraits</h2>
-      <p>${approvedResearch.media.length ? "The approved collection includes credits and evidence descriptions for the selected items." : "Gameplay captures, NPC portraits, and before-and-after screenshots are being held for rights and contributor review. The demonstrations above were captured from this website."}</p>
-      </section>${workLinks(["npc", "quests", "qa"])}`,
+      pageHead(
+        "Research collection",
+        "Media gallery",
+        "Watch how I find an open issue, review the evidence, and check the retest result in my QA reports.",
+      ) +
+        '<div id="media-gallery"></div>' +
+        workLinks(["npc", "quests", "qa"]),
     );
   },
 };
