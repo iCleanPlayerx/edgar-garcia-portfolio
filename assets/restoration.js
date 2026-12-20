@@ -118,6 +118,20 @@ const restorationMilestones = [
     "public_summary": "I expected my character to rise onto the wood and stay there. After my RPCS3 test, Codex compared 182 movement samples with the original geometry. At 19 of 65 sampled positions over the floor, the reported character position was more than half a world unit below the surface. I asked for a control that could separate terrain height from object behavior.",
     "verification": "The visible floor and its collision mesh agreed at all 65 sample points. The original empty walk missed those positions. The new test repeats the same route over bare ground, the floor and a floor raised another 0.40 units. It also compares two versions of one object that differ only in their collision reference.",
     "limitations": "The reported position may differ from foot height. The cause remains open until I repeat the matched routes in RPCS3."
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Playing and building in one session",
+    "public_summary": "My restored character ran in one build and the testing workshop ran in another, with a throwaway character. I asked for both in one session without risking my saves. With Claude assistance (through Claude Code), the combined mode runs from an isolated copy of my character, refuses writes to anything outside that copy, and keeps the two original modes as recovery options. Demonstration quests can be replayed without duplicate rewards.",
+    "verification": "User-confirmed in RPCS3: my character loaded with the right job and level, the NPCs stayed in place, and workshop objects appeared in the same session. 34 regression suites (856 checks) passed and 12 protected databases were unchanged.",
+    "limitations": "The 77 large structures added as miniature previews have not all been reviewed in game. The completed-quest tracker still stays visible."
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Fixing the pink dialogue buttons",
+    "public_summary": "Since the first conversation tests, every dialogue choice button had drawn bright pink with scrambled graphics. I reported it with screenshots and tested each attempt. An emulator graphics setting was tried first and ruled out. With Claude assistance, the investigation followed the button through the game's interface, script and program code, and found that two values in each dialogue choice were in each other's slots, so the button requested an image that does not exist. A small, reversible correction swaps them as messages are sent; no original game file was changed.",
+    "verification": "User-confirmed in RPCS3 in both the main mode and the combined mode: the buttons now show their beige design with an icon. 34 regression suites passed and saves were unchanged.",
+    "limitations": "This corrects the button graphics only; it does not recover any original dialogue content."
   }
 ];
 function restorationTimeline() {
@@ -125,6 +139,6 @@ function restorationTimeline() {
       return `<section aria-labelledby="restoration-timeline"><h2 class="section-title" id="restoration-timeline">Restoration testing timeline</h2>
       <p class="annotation">Updated December 2026. Earlier gameplay reports are grouped by month. This independent project is not affiliated with the original developer or publisher.</p>
       <div class="text-columns">${restorationMilestones.map(m => `<article><p class="kicker">${safe(m.date)}</p><h3>${safe(m.title)}</h3><p>${safe(m.public_summary)}</p><p><strong>${safe(m.verification)}</strong></p><p class="annotation">${safe(m.limitations)}</p></article>`).join('')}</div>
-      <h2 class="section-title">How the work is divided</h2><p>My role is to set priorities, reproduce player-facing issues, record results and verify changes inside RPCS3. Codex assists with technical analysis, implementation and automated checks. An offline test passing is not the same as a feature working in the game.</p>
+      <h2 class="section-title">How the work is divided</h2><p>My role is to set priorities, reproduce player-facing issues, record results and verify changes inside RPCS3. Codex, and from December 2026 Claude (through Claude Code), assist with technical analysis, implementation and automated checks. An offline test passing is not the same as a feature working in the game.</p>
       <p>No game assets, private server code, network captures or save data are distributed with this case study. New features remain experimental until their gameplay checks are complete.</p></section>`;
     }

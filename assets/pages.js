@@ -147,7 +147,7 @@ const pages = {
   ps3() {
     return page(
       "ps3",
-      `${pageHead("Independent project", "Free Realms PS3 restoration", "Beginning in November 2026, I tested an independent, local restoration in RPCS3. I reproduced issues, recorded the player-facing behavior, and returned to the same interactions after changes.")}<dl class="facts-strip">${fact("Environment", "Free Realms PS3 · RPCS3")}${fact("My role", "Hands-on gameplay testing and reporting")}${fact("Technical assistance", "Codex-assisted investigation and checks")}</dl>
+      `${pageHead("Independent project", "Free Realms PS3 restoration", "Beginning in November 2026, I tested an independent, local restoration in RPCS3. I reproduced issues, recorded the player-facing behavior, and returned to the same interactions after changes.")}<dl class="facts-strip">${fact("Environment", "Free Realms PS3 · RPCS3")}${fact("My role", "Hands-on gameplay testing and reporting")}${fact("Technical assistance", "Codex- and Claude-assisted investigation and checks")}</dl>
       <div class="editorial-grid case-layout">
       <section class="reading">
       <p class="kicker">TECHNICAL CASE STUDY</p>
