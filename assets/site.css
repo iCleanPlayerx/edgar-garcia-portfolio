@@ -67,12 +67,12 @@ p { margin: 0 0 1em; }
 .masthead { position: sticky; top: 0; z-index: 20; background: rgba(6, 11, 22, .8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .masthead::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--cyan), var(--violet), transparent); opacity: .7; }
 .header-inner { display: flex; align-items: center; gap: 14px; min-height: 64px; }
-.wordmark { font-family: var(--display); font-weight: 700; font-size: 21px; text-decoration: none; display: flex; align-items: center; gap: 12px; }
+.wordmark { font-family: var(--display); font-weight: 700; font-size: 21px; text-decoration: none; white-space: nowrap; display: flex; align-items: center; gap: 12px; }
 .wordmark::before { content: ""; width: 13px; height: 13px; flex: none; background: var(--gold); transform: rotate(45deg); box-shadow: 0 0 16px rgba(255, 182, 39, .8); }
 .mast-divider { width: 1px; height: 22px; background: var(--line-hi); }
 .mast-sub { color: var(--muted); font: 13px var(--mono); }
 .topnav { margin-left: auto; display: flex; gap: 2px; }
-.topnav a { text-decoration: none; padding: 8px 12px; border-radius: 8px; font: 500 14px var(--mono); color: var(--muted); }
+.topnav a { white-space: nowrap; text-decoration: none; padding: 8px 12px; border-radius: 8px; font: 500 14px var(--mono); color: var(--muted); }
 .topnav a:hover { color: var(--ink); background: var(--cyan-dim); }
 .topnav a[aria-current="page"] { color: var(--cyan); background: var(--cyan-dim); }
 .index-toggle {
@@ -88,6 +88,7 @@ p { margin: 0 0 1em; }
 .index-grid a { text-decoration: none; font: 500 14px var(--mono); padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-solid); }
 .index-grid a::before { content: "> "; color: var(--cyan); }
 .index-grid a:hover { border-color: var(--cyan); color: var(--cyan); }
+@media (max-width: 1080px) { .mast-divider, .mast-sub { display: none; } }
 @media (max-width: 860px) { .topnav, .mast-divider, .mast-sub { display: none; } .index-toggle { margin-left: auto; } }
 
 /* Labels and buttons */
