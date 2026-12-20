@@ -147,6 +147,28 @@ function heroScene() {
   <g transform="translate(1110 330)"><rect x="-3" y="0" width="6" height="40" fill="#0a1626"/><path d="M0 -14l12 14-12 14-12-14z" fill="#ffb627" stroke="#3ee6ff" stroke-width="2"/></g>
   </svg>`;
 }
+function portraitLibrary() {
+  const lib = approvedResearch.portraitLibrary;
+  if (!lib) return "";
+  const n = (v) => Number(v).toLocaleString("en-US");
+  const cats = lib.categories.map(([c, k]) => `<li><span>${esc(c)}</span><b>${n(k)}</b></li>`).join("");
+  const cards = lib.featured
+    .map(
+      (p) => `<figure class="portrait-card"><div class="portrait-frame"><img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" width="320" height="320"></div>
+      <figcaption><b>${esc(p.label)}</b><span>model ${esc(p.model)} · ${esc(p.category)}</span></figcaption></figure>`,
+    )
+    .join("");
+  return `<section class="portrait-library" aria-labelledby="portrait-heading">
+    <div class="ruled-heading"><h2 id="portrait-heading">The portrait library</h2><span></span></div>
+    <div class="portrait-intro">
+      <div class="reading"><p>Alongside the NPC records sits a shared library of in-game portraits: one picture per model, filed by the same model ID the records use. Put a record next to its portrait and you can see exactly which character it describes.</p>
+      <p class="annotation">${esc(lib.credit)}. Images show original Free Realms characters and objects and remain the property of their rights holders.</p></div>
+      <div class="portrait-stats"><div class="stat"><b>${n(lib.total)}</b><span>portraits, one per model ID</span></div><div class="stat"><b>${n(lib.folders)}</b><span>folders sorted by race, creature and object type</span></div></div>
+    </div>
+    <div class="portrait-grid">${cards}</div>
+    <details class="portrait-cats"><summary>Browse the category breakdown</summary><ul>${cats}</ul></details>
+  </section>`;
+}
 function byteDiagram(count) {
   // An eight-by-eight reference plane keeps both measured lengths on the same scale.
   const project = (x, y, z = 0) => [

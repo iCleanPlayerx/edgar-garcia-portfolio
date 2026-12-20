@@ -176,7 +176,10 @@ function renderNpcs() {
     portraitIndex < 0
       ? ""
       : `<button class="quiet-button" type="button" data-media="${interfaceMedia.length + portraitIndex}">Enlarge ${esc(selected.name)} portrait</button>`;
-  html += `<section class="record-info" aria-label="Selected NPC details"><h3>${esc(selected.name)}</h3>
+  const face = selected.portrait
+    ? `<figure class="record-portrait"><img src="${esc(selected.portrait)}" alt="In-game portrait of ${esc(selected.name)}, model ${esc(selected.modelId)}" width="160" height="160"><figcaption>model ${esc(selected.modelId)}</figcaption></figure>`
+    : "";
+  html += `<section class="record-info${face ? " has-portrait" : ""}" aria-label="Selected NPC details">${face}<h3>${esc(selected.name)}</h3>
     <dl>${fields.map(([label, value]) => fact(label, esc(value ?? "Unrecorded"))).join("")}${dialogue}${fact("Research credit", "OSFR contributors")}</dl>${portrait}</section>`;
   document.querySelector("#npc-results").innerHTML = html;
 }

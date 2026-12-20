@@ -91,7 +91,8 @@ const pages = {
       <p>Follow the evidence from the first conversation to the final reward.</p>
       <a class="text-link" href="#quests">Explore quest progression</a>
       </aside>
-      </div>${workLinks(["media", "qa", "work"])}`,
+      </div>
+      ${portraitLibrary()}${workLinks(["media", "qa", "work"])}`,
     );
   },
   npc() {
