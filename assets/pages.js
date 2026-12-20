@@ -1,33 +1,42 @@
 "use strict";
 const pages = {
   home() {
-    return `<div class="wrap">
-      <div class="home-hero">
-      <div class="hero-copy">${eyebrow("Game research portfolio")}<h1>Edgar Garcia<span class="title-stop">.</span>
-      </h1>
-      <p class="profession">Game Researcher <b>|</b> Quality Assurance <b>|</b> Psychological Science</p>
-      <p class="intro">I'm interested in how video games work behind the scenes. My experience includes researching original game content, documenting NPC behavior, investigating questlines, identifying gameplay issues, and testing fixes. I'm looking to begin my professional career in game quality assurance, research, or technology.</p>
-      <div class="actions">${btn("View My Work", "#work", true, "stack")}${btn("View Resume", "#resume", false, "file")}</div>
-      <div class="hero-contact">
-      <a href="#contact">${icon("mail")}Contact Me</a>
-      <span>
-      </span>
-      <a href="${contact.linkedin}">${icon("link")}LinkedIn</a>
-      </div>
+    const verified = restorationMilestones.filter((m) => /confirmed/i.test(m.verification)).length;
+    const stats = [
+      [reports.length, "QA case reports with steps, evidence and retests"],
+      [approvedResearch.npcs.length, "NPC records in the searchable research database"],
+      [restorationMilestones.length, "restoration milestones logged, " + verified + " confirmed by me in game"],
+    ];
+    return `<div class="hero-band">${heroScene()}
+      <div class="wrap home-hero">
+      <div class="dialog-box">
+      <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>dialog — speaker: edgar_garcia</span><b>● online</b></div>
+      <p class="name-tag">Game research · QA</p>
+      <h1>Hi, I'm Edgar.<span class="cursor" aria-hidden="true"></span></h1>
+      <p class="profession">Game research <b>·</b> Quality assurance <b>·</b> Psychological science</p>
+      <p class="intro">I like finding out why a game does what it does. I've documented NPCs and questlines for a volunteer Free Realms project, and I test a local PS3 restoration in RPCS3: I reproduce the bug, write it up, and check every fix with a controller in hand.</p>
+      <nav class="choices" aria-label="Where to start">
+      <a class="choice" href="#work"><span class="pad x" aria-hidden="true">✕</span>Show me your work</a>
+      <a class="choice" href="#qa"><span class="pad sq" aria-hidden="true">□</span>Open your QA reports</a>
+      <a class="choice" href="#contact"><span class="pad ci" aria-hidden="true">○</span>Let's talk about a role</a>
+      </nav>
+      <div class="hero-contact"><a href="#resume">${icon("file")}Resume</a><a href="${contact.linkedin}">${icon("link")}LinkedIn</a></div>
       </div>
       <div id="hero-exhibit">${byteExhibit()}</div>
       </div>
+      </div>
+      <div class="wrap">
+      <div class="stats">${stats.map(([n, label]) => `<div class="stat"><b>${n}</b><span>${label}</span></div>`).join("")}</div>
       <section class="work-block">
       <div class="ruled-heading">
-      <h2>Selected work</h2>
-      <span>
-      </span>
+      <h2>Two quests so far</h2>
+      <span></span>
       <a href="#qa">Browse QA reports</a>
       </div>${workCards()}</section>
       <div class="home-bottom">
-      <div>${eyebrow("Background")}<h2>Psychology &amp; player behavior</h2>
-      <p>I study how people interpret information. In a game, that can be as specific as asking what a player sees after turning in a quest.</p>
-      </div>${btn("About Me", "#about")}</div>
+      <div>${eyebrow("Why psychology helps")}<h2>I test what the player actually sees</h2>
+      <p>Psychology taught me to keep an observation separate from its explanation. When a quest reward seems to be missing, I want to know what was on screen, where the player looked, and what changed after the inventory was reopened.</p>
+      </div>${btn("More about me", "#about", true)}</div>
       </div>`;
   },
   work() {
@@ -217,8 +226,8 @@ const pages = {
         "Hands-on testing of a local PS3 restoration.",
         "Ghidra-assisted research",
         "Following technical investigations alongside observed gameplay behavior.",
-        "Codex",
-        "Assistance with implementation, technical investigation, and automated checks.",
+        "Codex & Claude",
+        "AI assistance with implementation, technical investigation, and automated checks, which I direct and verify in game.",
       ],
     ];
     return page(

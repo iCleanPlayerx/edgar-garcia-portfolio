@@ -120,6 +120,33 @@ function workLinks(routes) {
   );
 }
 
+function heroScene() {
+  // Original illustration: sun, clouds, a floating island and rolling hills, light from the upper left.
+  return `<svg class="hero-scene" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+  <linearGradient id="hs-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3a5c"/><stop offset="1" stop-color="#16314f"/></linearGradient>
+  <linearGradient id="hs-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13304b"/><stop offset="1" stop-color="#0f2740"/></linearGradient>
+  <linearGradient id="hs-near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2135"/><stop offset="1" stop-color="#091a2b"/></linearGradient>
+  <linearGradient id="hs-rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4766"/><stop offset="1" stop-color="#152a42"/></linearGradient>
+  </defs>
+  <g transform="translate(1240 150) scale(.7)">
+  <path d="M0 40c40-14 150-14 190 0-30 40-60 86-96 96C60 126 30 80 0 40z" fill="url(#hs-rock)"/>
+  <path d="M95 52c-8 30-6 60 -1 84 30-12 58-54 96-96-30 4-60 8-95 12z" fill="#000" opacity=".12"/>
+  <ellipse cx="95" cy="38" rx="98" ry="18" fill="#13304b"/>
+  <rect x="80" y="-34" width="30" height="66" rx="4" fill="#20395a"/><rect x="96" y="-34" width="14" height="66" fill="#000" opacity=".1"/>
+  <path d="M74 -32l21-30 21 30z" fill="#ffb627"/><rect x="88" y="-6" width="12" height="16" rx="6" fill="#ffd27a"/>
+  <circle cx="42" cy="30" r="14" fill="#0c2135"/><circle cx="150" cy="28" r="18" fill="#0c2135"/>
+  </g>
+  <path d="M0 250c180-60 340-40 520-10s340 40 520-20 300-60 400-30V420H0z" fill="url(#hs-far)" stroke="#3ee6ff" stroke-opacity=".35" stroke-width="2"/>
+  <path d="M0 300c220-70 420-30 600 0s420 30 600-30 220-40 240-30V420H0z" fill="url(#hs-mid)" stroke="#3ee6ff" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M640 330c80-10 140 10 180 40s30 50 10 50H600c-30-30-40-80 40-90z" fill="#3ee6ff" opacity=".18"/>
+  <path d="M0 350c260-50 520-30 760 0s460 20 680-20V420H0z" fill="url(#hs-near)" stroke="#3ee6ff" stroke-opacity=".7" stroke-width="2"/>
+  <g><circle cx="190" cy="300" r="30" fill="#091a2b"/><circle cx="178" cy="292" r="16" fill="#0f2740"/><rect x="186" y="320" width="8" height="26" fill="#0a1626"/>
+  <circle cx="1300" cy="318" r="34" fill="#091a2b"/><circle cx="1288" cy="308" r="18" fill="#0f2740"/><rect x="1296" y="342" width="9" height="28" fill="#0a1626"/>
+  <circle cx="1360" cy="336" r="22" fill="#08182a"/></g>
+  <g transform="translate(1110 330)"><rect x="-3" y="0" width="6" height="40" fill="#0a1626"/><path d="M0 -14l12 14-12 14-12-14z" fill="#ffb627" stroke="#3ee6ff" stroke-width="2"/></g>
+  </svg>`;
+}
 function byteDiagram(count) {
   // An eight-by-eight reference plane keeps both measured lengths on the same scale.
   const project = (x, y, z = 0) => [

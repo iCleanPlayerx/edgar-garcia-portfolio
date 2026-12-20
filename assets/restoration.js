@@ -136,9 +136,9 @@ const restorationMilestones = [
 ];
 function restorationTimeline() {
       const safe = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-      return `<section aria-labelledby="restoration-timeline"><h2 class="section-title" id="restoration-timeline">Restoration testing timeline</h2>
-      <p class="annotation">Updated December 2026. Earlier gameplay reports are grouped by month. This independent project is not affiliated with the original developer or publisher.</p>
-      <div class="text-columns">${restorationMilestones.map(m => `<article><p class="kicker">${safe(m.date)}</p><h3>${safe(m.title)}</h3><p>${safe(m.public_summary)}</p><p><strong>${safe(m.verification)}</strong></p><p class="annotation">${safe(m.limitations)}</p></article>`).join('')}</div>
+      return `<section aria-labelledby="restoration-timeline"><h2 class="section-title" id="restoration-timeline">Quest log: restoration milestones</h2>
+      <p class="annotation">Newest first. Updated December 2026; earlier gameplay reports are grouped by month. This independent project is not affiliated with the original developer or publisher.</p>
+      <ol class="quest-log">${[...restorationMilestones].reverse().map(m => `<li class="${/confirmed/i.test(m.verification) ? 'verified' : ''}"><p class="kicker">${safe(m.date)}</p><h3>${safe(m.title)}</h3><p>${safe(m.public_summary)}</p><p class="proof">${safe(m.verification)}</p><p class="annotation">${safe(m.limitations)}</p></li>`).join('')}</ol>
       <h2 class="section-title">How the work is divided</h2><p>My role is to set priorities, reproduce player-facing issues, record results and verify changes inside RPCS3. Codex, and from December 2026 Claude (through Claude Code), assist with technical analysis, implementation and automated checks. An offline test passing is not the same as a feature working in the game.</p>
       <p>No game assets, private server code, network captures or save data are distributed with this case study. New features remain experimental until their gameplay checks are complete.</p></section>`;
     }
