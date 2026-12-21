@@ -135,6 +135,20 @@ const approvedResearch = {
       ],
     },
   ],
+  community: {
+    handle: "u/eddie3002",
+    subreddit: "r/freerealms",
+    title: "Join The Test Server Today / Relive your childhood",
+    url: "https://www.reddit.com/r/freerealms/comments/1i3yx3u/join_the_test_server_today_relive_your_childhood/",
+    stats: [["50K", "views"], ["97", "upvotes"], ["14", "comments"]],
+    statsNote: "Numbers as shown on Reddit in December 2026.",
+    tactics: [
+      ["Lead with nostalgia", "The title invited people to relive their childhood, and a gameplay screenshot sat right at the top, before any text."],
+      ["Show real progress", "A zone-by-zone checklist marked where NPCs were back in their places with the right names (a green check for done, a red cross for next), plus the project's overall progress at the time: 78%."],
+      ["Give readers a job", "I asked former players to look for old Free Realms files on their computer or PS3, so anyone could help bring the game back."],
+      ["One clear next step", "Join the Discord to play on the test server and sometimes watch the team working in game, with OSFR's TikTok, X, Instagram and YouTube linked for people who follow elsewhere."],
+    ],
+  },
   portraitLibrary: {
     total: 3085,
     folders: 61,

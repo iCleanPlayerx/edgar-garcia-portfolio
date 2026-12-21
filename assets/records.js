@@ -3,6 +3,7 @@
 const contact = {
   email: "garciae2000@myyahoo.com",
   linkedin: "https://www.linkedin.com/in/edgar-garcia-224281370",
+  reddit: "https://www.reddit.com/user/eddie3002/",
 };
 
 const sections = {

@@ -20,7 +20,7 @@ const pages = {
       <a class="choice" href="#qa"><span class="pad sq" aria-hidden="true">□</span>Open your QA reports</a>
       <a class="choice" href="#contact"><span class="pad ci" aria-hidden="true">○</span>Let's talk about a role</a>
       </nav>
-      <div class="hero-contact"><a href="#resume">${icon("file")}Resume</a><a href="${contact.linkedin}">${icon("link")}LinkedIn</a></div>
+      <div class="hero-contact"><a href="#resume">${icon("file")}Resume</a><a href="${contact.linkedin}">${icon("link")}LinkedIn</a><a href="${contact.reddit}">${icon("link")}Reddit</a></div>
       </div>
       <div id="hero-exhibit">${byteExhibit()}</div>
       </div>
@@ -92,7 +92,7 @@ const pages = {
       <a class="text-link" href="#quests">Explore quest progression</a>
       </aside>
       </div>
-      ${portraitLibrary()}${workLinks(["media", "qa", "work"])}`,
+      ${communityOutreach()}${portraitLibrary()}${workLinks(["media", "qa", "work"])}`,
     );
   },
   npc() {
@@ -264,6 +264,11 @@ const pages = {
       <div>${icon("link")}<div>
       <h2>LinkedIn</h2>
       <a class="text-link" href="${contact.linkedin}">Edgar Garcia on LinkedIn</a>
+      </div>
+      </div>
+      <div>${icon("link")}<div>
+      <h2>Reddit</h2>
+      <a class="text-link" href="${contact.reddit}">u/eddie3002 · Free Realms community posts</a>
       </div>
       </div>
       </div>${workLinks(["resume", "work"])}`,

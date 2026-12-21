@@ -147,6 +147,26 @@ function heroScene() {
   <g transform="translate(1110 330)"><rect x="-3" y="0" width="6" height="40" fill="#0a1626"/><path d="M0 -14l12 14-12 14-12-14z" fill="#ffb627" stroke="#3ee6ff" stroke-width="2"/></g>
   </svg>`;
 }
+function communityOutreach() {
+  const c = approvedResearch.community;
+  if (!c) return "";
+  const stats = c.stats.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  const steps = c.tactics.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("");
+  return `<section class="community" aria-labelledby="community-heading">
+    <div class="ruled-heading"><h2 id="community-heading">Getting players to show up</h2><span></span></div>
+    <p class="community-lead">Research only matters if people come back to play. I posted OSFR updates to ${esc(c.subreddit)} as ${esc(c.handle)} to bring former players back and recruit help.</p>
+    <div class="community-grid">
+      <article class="post-card">
+        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(c.subreddit)} · posted by ${esc(c.handle)}</span></div>
+        <h3>${esc(c.title)}</h3>
+        <div class="post-stats">${stats}</div>
+        <p class="post-note">${esc(c.statsNote)}</p>
+        <div class="post-links"><a class="btn primary" href="${esc(c.url)}" rel="noopener">Read the post on Reddit</a><a class="text-link" href="${esc(contact.reddit)}" rel="noopener">See all my posts</a></div>
+      </article>
+      <div><p class="kicker">WHAT I DID TO GET ATTENTION</p><ol class="tactics">${steps}</ol></div>
+    </div>
+  </section>`;
+}
 function portraitLibrary() {
   const lib = approvedResearch.portraitLibrary;
   if (!lib) return "";

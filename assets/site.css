@@ -458,3 +458,24 @@ noscript { display: block; padding: 40px 16px; text-align: center; }
 .record-portrait img { width: 160px; height: 160px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line-hi); box-shadow: 0 0 24px rgba(62, 230, 255, .15); }
 .record-portrait figcaption { font: 12px var(--mono); color: var(--muted); margin-top: 6px; text-align: center; }
 @media (max-width: 600px) { .record-info.has-portrait { grid-template-columns: minmax(0, 1fr); } .record-info.has-portrait > * { grid-column: 1 !important; } .record-portrait { grid-row: auto; } }
+
+/* Community outreach */
+.community { margin-top: 56px; }
+.community-lead { max-width: 70ch; color: var(--body); font-size: 18px; }
+.community-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: start; margin-top: 18px; }
+@media (max-width: 860px) { .community-grid { grid-template-columns: minmax(0, 1fr); } }
+.post-card { position: relative; background: rgba(7, 15, 30, .92); border: 1px solid var(--line-hi); border-radius: var(--radius); padding: 0 0 22px; box-shadow: 0 0 0 1px rgba(62, 230, 255, .1), 0 0 50px rgba(255, 122, 107, .08); }
+.post-card > :not(.win-bar) { margin-inline: 22px; }
+.post-card .win-bar { margin-bottom: 18px; }
+.post-card h3 { font-size: 24px; }
+.post-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-block: 16px 8px; }
+.post-stats div { background: #071021; border: 1px solid var(--line); border-radius: 10px; padding: 12px; text-align: center; }
+.post-stats b { display: block; font: 700 32px/1 var(--display); color: #ff8a5c; text-shadow: 0 0 20px rgba(255, 122, 92, .45); }
+.post-stats span { font: 12px var(--mono); color: var(--muted); }
+.post-note { font: 12px var(--mono); color: var(--muted); }
+.post-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 14px; }
+.tactics { list-style: none; counter-reset: tactic; margin: 0; padding: 0; display: grid; gap: 12px; }
+.tactics li { counter-increment: tactic; position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 14px 62px; }
+.tactics li::before { content: counter(tactic, decimal-leading-zero); position: absolute; left: 16px; top: 14px; font: 700 22px var(--display); color: var(--cyan); text-shadow: 0 0 14px rgba(62, 230, 255, .5); }
+.tactics h3 { font-size: 18px; margin-bottom: 4px; }
+.tactics p { margin: 0; color: var(--muted); font-size: 15px; }
