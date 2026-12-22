@@ -155,6 +155,17 @@ const restorationMilestones = [
     "limitations": "They only say hello, because their original lines are not recovered. I have not yet visited 23 of them, mostly around the soccer field and the pasture. Nine more cannot be shown because the PS3 version has no model for them."
   }
 ];
+function workshopShowcase() {
+  const cards = approvedResearch.media
+    .map((m, i) => (m.group === "workshop" ? mediaCard(m, i + interfaceMedia.length) : ""))
+    .join("");
+  return `<section class="workshop-showcase" aria-labelledby="workshop-heading">
+    <div class="ruled-heading"><h2 id="workshop-heading">The Restoration Workshop</h2><span></span></div>
+    <p class="workshop-lead">Testing more than a thousand objects by hand needed better tools. The Workshop is a pair of private pages that run on my computer next to the game. Version 4.1 is the toolbox for finding, placing and measuring objects. Version 5.0 is the dashboard I use while I play.</p>
+    <div class="media-grid workshop-grid">${cards}</div>
+    <p class="annotation">I decided what the tools needed to do, asked for the seen, broken or missing checklist and the new look, and test the results in RPCS3. Codex assisted with building version 4.1, and Claude (through Claude Code) with version 5.0 and the matching design. The pictures were taken outside a play session, so the connection status in them is not live. The review is still in progress. Free Realms models remain the property of their rights holders.</p>
+  </section>`;
+}
 function restorationTimeline() {
       const safe = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       return `<section aria-labelledby="restoration-timeline"><h2 class="section-title" id="restoration-timeline">Quest log: restoration milestones</h2>

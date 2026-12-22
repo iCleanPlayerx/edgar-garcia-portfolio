@@ -479,3 +479,11 @@ noscript { display: block; padding: 40px 16px; text-align: center; }
 .tactics li::before { content: counter(tactic, decimal-leading-zero); position: absolute; left: 16px; top: 14px; font: 700 22px var(--display); color: var(--cyan); text-shadow: 0 0 14px rgba(62, 230, 255, .5); }
 .tactics h3 { font-size: 18px; margin-bottom: 4px; }
 .tactics p { margin: 0; color: var(--muted); font-size: 15px; }
+
+.workshop-showcase { margin-top: 56px; }
+.workshop-lead { max-width: 760px; margin-bottom: 22px; }
+.workshop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 700px) { .workshop-grid { grid-template-columns: minmax(0, 1fr); } }
+.workshop-grid > :first-child { grid-column: 1 / -1; }
+.workshop-grid .media-card img { display: block; object-position: top; }
+.workshop-showcase > .annotation { margin-top: 20px; }

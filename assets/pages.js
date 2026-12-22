@@ -189,7 +189,7 @@ const pages = {
       <h3>Quests &amp; inventory</h3>
       <p>I tested the local demo quest, its journal state, and whether a saved reward appeared in equipment.</p>
       </div>
-      </div>${restorationTimeline()}${workLinks(["qa", "quests", "media"])}`,
+      </div>${workshopShowcase()}${restorationTimeline()}${workLinks(["qa", "quests", "media"])}`,
     );
   },
   skills() {

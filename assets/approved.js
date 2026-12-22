@@ -174,5 +174,27 @@ const approvedResearch = {
       { src: "files/portraits/1696.jpg", model: "1696", label: "Housing bed", category: "Housing items", alt: "A bed housing item" },
     ],
   },
-  media: [],
+  media: [
+    {
+      type: "image", group: "workshop", category: "Workshop 5.0 · Review pieces",
+      src: "files/workshop/review-pieces.jpg",
+      title: "One piece at a time, one clear answer",
+      alt: "Workshop 5.0 Review tab: a large picture of a race-track mountain piece beside the buttons Show in game, Seen looks right, Broken and Missing",
+      description: "Each piece gets a large picture and a button that places it in front of my character. I check it in the game, then mark it seen, broken or missing with a note.",
+    },
+    {
+      type: "image", group: "workshop", category: "Workshop 4.1 · Object Library",
+      src: "files/workshop/object-library.jpg",
+      title: "Looking an object up before testing it",
+      alt: "Workshop 4.1 Object Library: a searchable table of object files with a blue wireframe of a chair in the inspector",
+      description: "A searchable list of 8,594 object definitions. The inspector shows which source has the object and draws its measured shape as a wireframe.",
+    },
+    {
+      type: "image", group: "workshop", category: "Workshop 4.1 · Overview",
+      src: "files/workshop/overview.jpg",
+      title: "What is ready and what is still blocked",
+      alt: "Workshop 4.1 Overview: counts of resource names, staged objects and blocked conversions above a live status table",
+      description: "The overview counts what has been prepared and what cannot be converted yet, and shows whether the game is connected.",
+    },
+  ],
 };
