@@ -228,7 +228,7 @@ const demoStages = [
     title: "Restart",
     label: "Restored quest state",
     body: "The completed demo quest persisted after restart. A separate retest exposed an empty Goals heading in the HUD tracker.",
-    check: "Follow-up: the tracker still needed cleanup.",
+    check: "Follow-up: the tracker was fixed, and I verified it in RPCS3 on December 21, 2026.",
   },
 ];
 function originalQuestSelect() {

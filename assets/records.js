@@ -83,7 +83,7 @@ const reports = [
       "The completion and restart recordings documented the journal value before and after the correction.",
     retest:
       "The restart recording showed 100% and the green check. A separate HUD retest still showed an empty Goals heading.",
-    limit: "Journal display verified. HUD cleanup remains open.",
+    limit: "Journal display verified. The Goals box was fixed and verified on December 21, 2026.",
   },
   {
     id: "save",

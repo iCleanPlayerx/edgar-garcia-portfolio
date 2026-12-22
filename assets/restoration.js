@@ -132,6 +132,27 @@ const restorationMilestones = [
     "public_summary": "Since the first conversation tests, every dialogue choice button had drawn bright pink with scrambled graphics. I reported it with screenshots and tested each attempt. An emulator graphics setting was tried first and ruled out. With Claude assistance, the investigation followed the button through the game's interface, script and program code, and found that two values in each dialogue choice were in each other's slots, so the button requested an image that does not exist. A small, reversible correction swaps them as messages are sent; no original game file was changed.",
     "verification": "User-confirmed in RPCS3 in both the main mode and the combined mode: the buttons now show their beige design with an icon. 34 regression suites passed and saves were unchanged.",
     "limitations": "This corrects the button graphics only; it does not recover any original dialogue content."
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Making the Goals box go away",
+    "public_summary": "After I finished a demonstration quest, the Goals box stayed on screen, even after a restart. I reported it and retested each build. With Claude assistance (through Claude Code), we found two causes: the local server marked the goal as done but never told the game that the quest itself was over, and it listed finished quests again at every login.",
+    "verification": "User-confirmed in RPCS3: the box closes when the quest ends and stays gone after a fresh login. The fix is in both the test build and my main game.",
+    "limitations": "A finished demonstration quest also leaves the journal list, because the game uses the same list for both."
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Bringing back two original quests",
+    "public_summary": "We searched the PS3 game text for quests that could be rebuilt from real evidence, and I chose which ones to build. In the first, a racer at Wildwood Speedway sends the player to a possible sponsor. In the second, \"Call the Crew!\", Ricky Danger has crashed a kart and the player rounds up the pit crew, with several goals along the way. World Map travel to the Speedway and back was added so the quests can be reached.",
+    "verification": "User-confirmed in RPCS3: I finished both quests, including both at once, first in the test build and then in my main game. After a restart, the second quest stayed finished and my coins and items were unchanged.",
+    "limitations": "The dialogue is original, but the original quest numbers and rewards are unknown, so these versions give no reward. Ricky Danger's original spot is also unknown, so the character is labeled as a preview."
+  },
+  {
+    "date": "2026-12-22",
+    "title": "Snowhill has people again",
+    "public_summary": "69 named characters are back in Snowhill, including Mayor Crystalline, and the World Map can take the player there and back. Every name, position and outfit comes from recordings of the original PC game and was checked against the PS3 files. 42 characters matched in two recordings. The other 27 were in one, so we first checked that each had appeared as the recording player walked up to it in town.",
+    "verification": "User-confirmed in RPCS3: the town loads, the characters in the town center appear and talk, and travel works both ways, first in the test build and then in my main game. 34 regression suites (856 checks) passed, and my coins and items were unchanged.",
+    "limitations": "They only say hello, because their original lines are not recovered. I have not yet visited 23 of them, mostly around the soccer field and the pasture. Nine more cannot be shown because the PS3 version has no model for them."
   }
 ];
 function restorationTimeline() {
